@@ -1,0 +1,64 @@
+QMainWindow, QTabWidget::pane {background:#eff3f8;border:none;}
+QWidget {color:#192e45; font-size:14px;}
+QTabBar::tab {padding:15px 29px;color:#56677e;font-weight:600;border-bottom:3px solid transparent;}
+QTabBar::tab:selected {color:#165aca;background:#fff;border-color:#2364dc;}
+QLabel#brand {color:#244468;font-weight:600;padding:0 21px;}
+QGroupBox {background:white;border:1px solid #d9e1ea;border-radius:9px;margin:0;padding:41px 14px 14px;}
+QGroupBox::title {subcontrol-origin:margin;subcontrol-position:top left;left:16px;top:13px;color:#18344e;font-size:16px;font-weight:bold;}
+QPushButton, QComboBox, QSpinBox {padding:7px 13px;background:#fff;border:1px solid #c9d5e2;border-radius:5px;min-height:19px;}
+QComboBox, QSpinBox {padding-right:23px;}
+QPushButton:hover, QComboBox:hover, QSpinBox:hover {background:#edf5ff;border-color:#7097db;}
+QPushButton:pressed {background:#dae7f9;}
+QPushButton#primary {background:#205fc9;border-color:#205fc9;color:white;font-weight:600;}
+QPushButton#primary:hover {background:#174ea8;}
+QPushButton:checked {background:#dbf5eb;color:#096449;border-color:#80c6ac;}
+QPushButton:disabled, QPushButton#primary:disabled, QComboBox:disabled, QSpinBox:disabled {background:#edf1f6;color:#8494a8;border-color:#e1e6ed;}
+QCheckBox {spacing:7px;padding:4px 0;}
+QTableWidget, QTextEdit {background:white;border:none;outline:none;gridline-color:#edf1f5;selection-background-color:#dcecff;selection-color:#124c9a;}
+QTableWidget#records {border:1px solid #dae2ed;}
+QTableWidget::item {padding:0 8px;}
+QHeaderView::section {background:#f0f4f9;border:none;color:#485f78;padding:9px 8px;font-weight:600;}
+QLabel#percent {font-size:37px;font-weight:bold;color:#1557b4;}
+QLabel#metric {font-size:24px;font-weight:600;}
+QLabel#muted {color:#61768e;}
+QLabel#status {font-weight:bold;font-size:16px;}
+QTextEdit {font-size:14px;}
+QComboBox QAbstractItemView {background:white;selection-background-color:#205fc9;}
+QWidget {font-size:13px;}
+QMainWindow, QScrollArea, QTabWidget::pane, DeviceMonitorWidget {background:#eef3f9;}
+QMenuBar {background:#152b44;color:#d6e4f5;font-size:12px;}
+QMenuBar::item:selected {background:#294363;}
+QToolBar {background:#152b44;border:0;padding:2px 12px 6px;spacing:9px;}
+QToolBar QLabel#brand {color:white;font-size:19px;font-weight:bold;padding:0 16px 0 4px;}
+QToolBar QLabel#signal {font-size:14px;font-weight:bold;padding:4px 11px;background:#28435f;border-radius:5px;}
+QToolBar QLabel#header {color:#dbeafa;font-size:13px;padding:0 7px;}
+QToolButton {border:1px solid #507090;border-radius:4px;background:#233e59;color:white;padding:5px 10px;}
+QToolButton:hover {background:#386086;}
+QTabBar::tab {padding:7px 20px;border-bottom:3px solid transparent;font-size:14px;min-width:80px;}
+QTabBar::tab:selected {border-bottom:3px solid #216ae1;}
+QFrame#panel {background:white;border:1px solid #dce4ed;border-radius:10px;}
+QLabel#title {font-weight:bold;font-size:15px;color:#18334f;}
+QLabel#sub {color:#566d84;font-size:13px;}
+QLabel#value {font-size:24px;font-weight:bold;}
+QLabel#bin {font-weight:bold;font-size:14px;}
+QLabel#io {color:#73859b;font-size:12px;}
+QProgressBar {border:0;background:#e0e9f4;border-radius:4px;}
+QProgressBar::chunk {border-radius:4px;background:#216ae1;}
+QPushButton, QComboBox, QSpinBox, QLineEdit {padding:4px 9px;min-height:19px;border:1px solid #cbd8e5;border-radius:5px;background:white;}
+QComboBox,QSpinBox {padding-right:19px;}
+QCheckBox {spacing:5px;padding:1px 0;}
+QCheckBox:disabled {color:#75889d;}
+QPushButton#estop {color:white;font-weight:bold;background:#d63448;border-color:#c72c41;}
+QPushButton#estop:hover {background:#b8283b;}
+QPushButton#estop:disabled {background:#8a1c29;}
+QPushButton#link {padding:1px 3px;border:none;font-weight:bold;color:#1664ce;}
+QPushButton#link:disabled {color:#94a6ba;background:transparent;}
+QPushButton#simulate:enabled {color:#af3945;border-color:#e8b1b7;}
+QPushButton#resume:enabled {background:#078660;color:white;border-color:#078660;}
+QTableWidget#devices {font-size:12px;}
+QTableWidget#devices::item {padding:0 5px;border-radius:4px;}
+QTextEdit {font-size:13px;}
+QStatusBar {color:#506983;background:#e4ebf4;}
+QStatusBar::item {border:none;}
+QStatusBar QLabel {padding:0 10px;}
+

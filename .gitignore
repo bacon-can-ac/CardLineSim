@@ -1,0 +1,28 @@
+# Qt Creator and qmake
+*.pro.user*
+*.pri.user*
+.qtcreator/
+.qmake.stash
+Makefile*
+build*/
+debug/
+release/
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# Windows and MSVC
+.vs/
+*.exe
+*.dll
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exp
+Thumbs.db
+
+# Local runs only. Keep test fixtures and evidence.
+/*.csv
+/config/checkpoint.ini
+/export/

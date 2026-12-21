@@ -1,0 +1,12 @@
+QT += core
+CONFIG += c++11
+msvc: QMAKE_CXXFLAGS += /utf-8 /wd5240
+msvc: CONFIG += no_batch
+INCLUDEPATH += $$PWD
+HEADERS += $$PWD/DataFormat.h $$PWD/AlarmManager.h $$PWD/RecipeManager.h
+SOURCES += $$PWD/DataFormat.cpp $$PWD/AlarmManager.cpp $$PWD/RecipeManager.cpp
+RESOURCES += $$PWD/app.qrc
+HEADERS += $$PWD/Pipeline.h $$PWD/CardLog.h
+SOURCES += $$PWD/Pipeline.cpp $$PWD/CardLog.cpp
+HEADERS += $$PWD/ProductionController.h
+SOURCES += $$PWD/ProductionController.cpp

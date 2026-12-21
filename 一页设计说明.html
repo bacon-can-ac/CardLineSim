@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CardLine · 项目一设计说明</title>
+<style>
+@page{size:A4;margin:11mm}*{box-sizing:border-box}body{margin:0;background:#e8eff6;color:#19324b;font:14px/1.5 "Microsoft YaHei UI",sans-serif}
+main{max-width:880px;background:white;margin:16px auto;padding:32px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:3px solid #2466c8;padding-bottom:10px}h1{font-size:23px;margin:0}small,footer{color:#536e8b}h2{font-size:16px;margin:12px 0 6px;color:#1b579e}img{display:block;width:100%;border:1px solid #dbe5ef;margin-top:12px}
+p{margin:5px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+pre{font:13px/1.65 Consolas,"Microsoft YaHei UI",monospace;margin:0;padding:9px 10px;background:#f0f6fe;border-left:3px solid #4187df;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:4px 8px;border-bottom:1px solid #d7e4ef;text-align:left}th{background:#edf4fd}
+footer{border-top:1px solid #3477c6;font-size:12px;margin-top:12px;padding-top:7px}
+@media(max-width:660px){main{margin:0;padding:14px}section{grid-template-columns:1fr;gap:0}header{display:block}table{font-size:12px}td{overflow-wrap:anywhere}}
+@media print{body{background:white;font-size:12px}main{max-width:none;padding:0;margin:0}h1{font-size:20px}h2{margin:8px 0 4px;font-size:14px}img{width:96%;margin:8px auto 0}pre,table,footer{font-size:11px}tr{break-inside:avoid}th,td{padding:3px 6px}*{print-color-adjust:exact}}
+</style></head><body><main>
+<header><h1>智能卡生产流水线模拟系统</h1><small>项目一　/　Qt 5.15.2 · C++ · Windows x64</small></header>
+<img src="evidence/monitor.png" alt="复合银行卡运行截图，2 张完工，6 张在制">
+<p><b>现场读图</b>　已发 8 张，完成 2 张，在制 6 张。卡号从右向左由小到大。激光和平印按配方跳过，芯片读写与凸字均需 3 拍。</p>
+<section><div><h2>一　数据流</h2>
+<pre>配方文件 → 配方管理 → 本批工序队列
+设备与参数 → 控制器 ← 定时器
+                 ↓ 每拍加工、逆序移卡
+           工位明细与单卡结果
+           ├→ 追溯文件 → 查询与导出
+           └→ 工位控件、计数与报警</pre></div>
+<div><h2>二　状态转换</h2>
+<pre>空闲 → 准备 → 运行 → 达标完成
+运行 → 等待工序结束 → 暂停 → 继续运行
+运行或暂停 → 排空 → 停止或达标完成
+生产中 → 停止 → 冻结进度并登记中断卡
+设备故障 → 确认错误 → 复位 → 空闲
+任意状态 → 急停清线 → 复位 → 空闲</pre></div></section>
+<h2>三　关键连接</h2>
+<table><thead><tr><th>信号</th><th>接收方</th><th>动作</th></tr></thead><tbody>
+<tr><td>QPushButton::clicked</td><td>ProductionController</td><td>执行启停、暂停、复位等控制</td></tr>
+<tr><td>QTimer::timeout</td><td>ProductionController::tick</td><td>完成一个节拍，写盘后更新计数</td></tr>
+<tr><td>stateChanged / updated</td><td>DeviceMonitorWidget::refresh</td><td>同步按钮、灯、卡号与统计</td></tr>
+<tr><td>completedCard / operationRecorded</td><td>MainWindow → TraceQueryWidget</td><td>按卡或按工序更新当前查询页</td></tr>
+<tr><td>alarmsChanged / message</td><td>AlarmPanel / DeviceMonitorWidget</td><td>显示报警和带时间的日志</td></tr></tbody></table>
+<h2>四　数据核对</h2>
+<p>每张卡由批次号和六位序号标识。已发卡数应等于在制、完工和中断三项之和。整卡良率取自 batch_log.csv，工序核对使用 trace_log.csv。单卡 NG 只发警告，未确认设备错误会拦截复位。</p>
+<footer><span>CardLine　/　教学仿真，未接入实体设备</span><span>基于课程工程及 Codex 辅助实现　·　1 / 1</span></footer>
+</main></body></html>

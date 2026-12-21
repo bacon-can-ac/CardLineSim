@@ -1,0 +1,24 @@
+********* Start testing of CheckLine *********
+Config: Using QtTest library 5.15.2, Qt 5.15.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2019), windows 10
+INFO   : CheckLine::initTestCase() entering
+PASS   : CheckLine::initTestCase()
+INFO   : CheckLine::allRoutes() entering
+PASS   : CheckLine::allRoutes()
+INFO   : CheckLine::damagedCheckpoint() entering
+PASS   : CheckLine::damagedCheckpoint()
+INFO   : CheckLine::malformedCsv() entering
+PASS   : CheckLine::malformedCsv()
+INFO   : CheckLine::states() entering
+PASS   : CheckLine::states()
+INFO   : CheckLine::checkpointAndCsv() entering
+PASS   : CheckLine::checkpointAndCsv()
+INFO   : CheckLine::badDisk() entering
+PASS   : CheckLine::badDisk()
+INFO   : CheckLine::simulation() entering
+PASS   : CheckLine::simulation()
+INFO   : CheckLine::recipes() entering
+PASS   : CheckLine::recipes()
+INFO   : CheckLine::cleanupTestCase() entering
+PASS   : CheckLine::cleanupTestCase()
+Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 13255ms
+********* Finished testing of CheckLine *********

@@ -1,0 +1,6 @@
+<RCC><qresource prefix="/">
+ <file>i18n/CardLab_zh_CN.qm</file>
+ <file>style.qss</file>
+ <file>config/recipes.ini</file>
+ <file>config/fault_dict.ini</file>
+</qresource></RCC>
